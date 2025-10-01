@@ -1,0 +1,43 @@
+package com.telusko.app;
+import com.telusko.model.Student;
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+public class LaunchUpdate {
+    public static void main(String[] args) {
+       SessionFactory sessionFactory = new Configuration().configure().addAnnotatedClass(Student.class).buildSessionFactory();
+       Session session = null;
+       Transaction transaction = null;
+       boolean flag = false;
+       try{
+           session = sessionFactory.openSession();
+           transaction = session.beginTransaction();
+           Student st = new Student();
+           st.setSid(4);
+           st.setSName("Rashmitha");
+           st.setScity("JKP");
+
+           session.merge(st);
+           flag = true;
+       }
+       catch(HibernateException e){
+           e.printStackTrace();
+       }
+       catch(Exception e){
+           e.printStackTrace();
+       }
+       finally {
+           if(session != null){
+               transaction.commit();
+           }
+           else
+           {
+               transaction.rollback();
+           }
+           sessionFactory.close();
+           session.close();
+       }
+    }
+}
